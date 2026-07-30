@@ -9,7 +9,6 @@ class TestCreateUser:
 
     @allure.title("Успешное создание уникального пользователя")
     def test_create_unique_user_success(self, cleanup_user):
-        #response = requests.post(Urls.CREATE_USER, json=user_data)
         user_data = generate_user_data()
 
         response = requests.post(Urls.CREATE_USER, json=user_data)
@@ -21,10 +20,6 @@ class TestCreateUser:
         assert response.json().get("success") is True
         assert "accessToken" in response.json()
         assert "refreshToken" in response.json()
-
-        # Удаляем созданного юзера
-       # token = response.json().get("accessToken")
-      #  requests.delete(Urls.USER_DATA, headers={"Authorization": token})
 
     @allure.title("Ошибка при создании пользователя, который уже зарегистрирован")
     def test_create_existing_user_error(self, create_user_and_delete):
