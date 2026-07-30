@@ -1,7 +1,7 @@
 import requests
 import allure
 from data import Urls, ResponseMessages
-from generate_data import generate_user_data
+from helpers import generate_user_data
 
 
 class TestLoginUser:

@@ -2,24 +2,29 @@ import pytest
 import requests
 import allure
 from data import Urls, ResponseMessages
-from generate_data import generate_user_data
+from helpers import generate_user_data
 
 
 class TestCreateUser:
 
     @allure.title("Успешное создание уникального пользователя")
-    def test_create_unique_user_success(self, user_data):
+    def test_create_unique_user_success(self, cleanup_user):
+        #response = requests.post(Urls.CREATE_USER, json=user_data)
+        user_data = generate_user_data()
+
         response = requests.post(Urls.CREATE_USER, json=user_data)
         
-        # Проверяем код 200 и структуру ответа
+        token = response.json().get("accessToken")
+        cleanup_user.append(token)
+
         assert response.status_code == 200
         assert response.json().get("success") is True
         assert "accessToken" in response.json()
         assert "refreshToken" in response.json()
 
         # Удаляем созданного юзера
-        token = response.json().get("accessToken")
-        requests.delete(Urls.USER_DATA, headers={"Authorization": token})
+       # token = response.json().get("accessToken")
+      #  requests.delete(Urls.USER_DATA, headers={"Authorization": token})
 
     @allure.title("Ошибка при создании пользователя, который уже зарегистрирован")
     def test_create_existing_user_error(self, create_user_and_delete):

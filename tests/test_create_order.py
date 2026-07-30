@@ -6,20 +6,10 @@ from data import Urls, ResponseMessages
 
 class TestCreateOrder:
 
-    @pytest.fixture(autouse=True)
-    def setup_ingredients(self):
-        #Метод для получения реальных хешей ингредиентов
-        response = requests.get(Urls.INGREDIENTS)
-        ingredients_data = response.json().get("data", [])
-        if ingredients_data:
-            self.valid_ingredient_ids = [ingredients_data[0]["_id"], ingredients_data[1]["_id"]]
-        else:
-            self.valid_ingredient_ids = ["60d3b41abdacab0026a733c6"]
-
     @allure.title("Создание заказа с авторизацией и ингредиентами")
-    def test_create_order_with_auth_and_ingredients_success(self, create_user_and_delete):
+    def test_create_order_with_auth_and_ingredients_success(self, create_user_and_delete, valid_ingredients):
         _, _, token = create_user_and_delete
-        payload = {"ingredients": self.valid_ingredient_ids}
+        payload = {"ingredients": valid_ingredients}
         headers = {"Authorization": token}
 
         response = requests.post(Urls.ORDERS, headers=headers, json=payload)
@@ -29,8 +19,8 @@ class TestCreateOrder:
         assert "order" in response.json()
 
     @allure.title("Создание заказа без авторизации, но с ингредиентами")
-    def test_create_order_without_auth_success(self):
-        payload = {"ingredients": self.valid_ingredient_ids}
+    def test_create_order_without_auth_success(self, valid_ingredients):
+        payload = {"ingredients": valid_ingredients}
 
         response = requests.post(Urls.ORDERS, json=payload)
 
