@@ -1,0 +1,21 @@
+# Python / Pytest cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Allure reports & temp results
+allure-results/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# IDE / VS Code settings
+.vscode/
+.idea/
